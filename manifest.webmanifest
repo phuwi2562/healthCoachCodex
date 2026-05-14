@@ -1,0 +1,16 @@
+{
+  "name": "NCD Coach MI BI BA",
+  "short_name": "NCD Coach",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f8f5",
+  "theme_color": "#0f766e",
+  "description": "Mobile helper for NCD lifestyle counselling using MI, BI, and BA.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

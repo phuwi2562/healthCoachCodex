@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="NCD Coach icon">
+  <rect width="128" height="128" rx="24" fill="#0f766e"/>
+  <path d="M36 72c0-20 12-34 28-34s28 14 28 34" fill="none" stroke="#dff4ec" stroke-width="10" stroke-linecap="round"/>
+  <path d="M43 73h42" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M64 52v42" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="64" cy="38" r="8" fill="#f6c453"/>
+</svg>

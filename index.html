@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>NCD Coach: MI BI BA</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">เครื่องมือช่วยสื่อสารหน้างาน</p>
+        <h1>NCD Coach</h1>
+      </div>
+      <button class="icon-button" id="installButton" type="button" aria-label="ติดตั้งแอพ" hidden>
+        <span aria-hidden="true">+</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="role-switch" aria-label="เลือกบทบาท">
+        <button class="role active" type="button" data-role="mi">
+          <strong>MI</strong>
+          <span>พยาบาล / สหวิชาชีพ</span>
+        </button>
+        <button class="role" type="button" data-role="bi">
+          <strong>BI</strong>
+          <span>เยี่ยมบ้าน / รพ.สต.</span>
+        </button>
+        <button class="role" type="button" data-role="ba">
+          <strong>BA</strong>
+          <span>อสม.</span>
+        </button>
+      </section>
+
+      <section class="panel hero-panel" id="roleBrief">
+        <div>
+          <p class="label">แนวทางวันนี้</p>
+          <h2 id="roleTitle">MI: คุยให้คนไข้เห็นเหตุผลของตนเอง</h2>
+          <p id="roleDescription">
+            ใช้คำถามปลายเปิด การชื่นชม การสะท้อน และการสรุป เพื่อให้ผู้ป่วยเลือกเป้าหมายสุขภาพด้วยตนเอง
+          </p>
+        </div>
+        <div class="principle-grid" id="principles"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <div>
+            <p class="label">ตั้งค่าการสนทนา</p>
+            <h2>เลือกสถานการณ์</h2>
+          </div>
+          <button class="ghost-button" id="resetButton" type="button">ล้าง</button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            กลุ่มเป้าหมาย
+            <select id="patientGroup">
+              <option value="risk">กลุ่มเสี่ยงจากการคัดกรอง</option>
+              <option value="diabetes">เบาหวาน / เสี่ยงน้ำตาลสูง</option>
+              <option value="hypertension">ความดันโลหิตสูง / เสี่ยงความดันสูง</option>
+              <option value="dyslipidemia">ไขมันในเลือดสูง</option>
+              <option value="obesity">น้ำหนักเกิน / รอบเอวสูง</option>
+            </select>
+          </label>
+
+          <label>
+            พฤติกรรมที่อยากเริ่มคุย
+            <select id="behavior">
+              <option value="food">อาหาร หวาน มัน เค็ม</option>
+              <option value="activity">กิจกรรมทางกาย / ออกแรง</option>
+              <option value="medicine">กินยา / มาตามนัด</option>
+              <option value="tobacco">บุหรี่ / ยาสูบ</option>
+              <option value="alcohol">แอลกอฮอล์</option>
+              <option value="stress">นอนหลับ / ความเครียด</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="readiness">
+          <div>
+            <label for="readinessRange">ความพร้อมเปลี่ยนพฤติกรรม</label>
+            <strong id="readinessText">5/10 กำลังลังเล</strong>
+          </div>
+          <input id="readinessRange" type="range" min="0" max="10" value="5" />
+        </div>
+      </section>
+
+      <section class="script-layout">
+        <article class="panel script-card">
+          <div class="section-title">
+            <div>
+              <p class="label">คำพูดพร้อมใช้</p>
+              <h2 id="scriptHeading">เริ่มบทสนทนาแบบ MI</h2>
+            </div>
+            <button class="primary-button" id="copyScript" type="button">คัดลอก</button>
+          </div>
+          <div id="scriptOutput" class="script-output" aria-live="polite"></div>
+        </article>
+
+        <aside class="panel">
+          <p class="label">ห้ามพลาด</p>
+          <h2>สัญญาณต้องส่งต่อ</h2>
+          <ul class="compact-list">
+            <li>เจ็บแน่นหน้าอก หอบเหนื่อยมาก ซึม สับสน แขนขาอ่อนแรงเฉียบพลัน</li>
+            <li>น้ำตาลต่ำ/สูงรุนแรง มีอาการหน้ามืด เหงื่อแตก ใจสั่น หรืออาเจียนมาก</li>
+            <li>ความดันสูงมากร่วมกับปวดศีรษะรุนแรง ตามัว เจ็บหน้าอก หรืออ่อนแรง</li>
+            <li>แผลเท้าเบาหวาน บวม แดง ร้อน มีหนอง หรือไข้</li>
+          </ul>
+          <p class="safety-note">หากพบอาการอันตราย ให้ติดต่อหน่วยบริการ/1669 ตามบริบทพื้นที่ทันที</p>
+        </aside>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <div>
+            <p class="label">แผนเล็กที่ทำได้</p>
+            <h2>บันทึกเป้าหมายเยี่ยมบ้าน</h2>
+          </div>
+          <button class="primary-button" id="savePlan" type="button">บันทึก</button>
+        </div>
+        <div class="plan-grid">
+          <label>
+            ชื่อ/รหัสผู้รับบริการ
+            <input id="clientName" type="text" placeholder="เช่น บ้านเลขที่ หรือ HN" />
+          </label>
+          <label>
+            เป้าหมาย 7 วัน
+            <textarea id="goalText" rows="3" placeholder="เช่น ลดน้ำหวานเหลือสัปดาห์ละ 2 แก้ว"></textarea>
+          </label>
+          <label>
+            คนช่วย / สิ่งสนับสนุน
+            <input id="supportText" type="text" placeholder="เช่น ลูกช่วยเตรียมน้ำเปล่า" />
+          </label>
+          <label>
+            นัดติดตาม
+            <input id="followUp" type="date" />
+          </label>
+        </div>
+        <div id="savedPlans" class="saved-plans"></div>
+      </section>
+
+      <section class="panel references">
+        <p class="label">ฐานคิดที่ใช้ในต้นแบบ</p>
+        <h2>หลักการออกแบบ</h2>
+        <ul>
+          <li>MI ใช้ OARS: คำถามปลายเปิด ชื่นชม สะท้อนความหมาย และสรุป เพื่อดึงแรงจูงใจจากผู้ป่วย</li>
+          <li>BI ใช้โครงสั้นแบบ Ask, Advise, Assess, Assist, Arrange สำหรับพบผู้ป่วยในเวลาจำกัด</li>
+          <li>BA สำหรับ อสม. เน้นทักทาย ฟัง ชวนเลือก 1 พฤติกรรมเล็ก ชมความพยายาม และส่งต่อเมื่อมีสัญญาณอันตราย</li>
+          <li>คำแนะนำ NCD เน้นปัจจัยเสี่ยงร่วม: อาหาร กิจกรรมทางกาย ยาสูบ แอลกอฮอล์ การกินยา/ติดตาม และสุขภาพจิตพื้นฐาน</li>
+        </ul>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="ทางลัด">
+      <a href="#roleBrief">บทบาท</a>
+      <a href="#scriptOutput">คำพูด</a>
+      <a href="#goalText">แผน</a>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>
